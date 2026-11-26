@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>AdofaiModReloader</AssemblyName>
+    <RootNamespace>AdofaiModReloader</RootNamespace>
+    <Version>0.1.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <InformationalVersion>0.1.0</InformationalVersion>
+    <Deterministic>true</Deterministic>
+
+    <GameManagedDir Condition="'$(GameManagedDir)' == ''">E:\SteamLibrary\steamapps\common\A Dance of Fire and Ice\A Dance of Fire and Ice_Data\Managed</GameManagedDir>
+    <UnityModManagerDir Condition="'$(UnityModManagerDir)' == ''">$(GameManagedDir)\UnityModManager</UnityModManagerDir>
+    <ModOutputDir Condition="'$(ModOutputDir)' == ''">$(MSBuildProjectDirectory)\dist\AdofaiModReloader</ModOutputDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(UnityModManagerDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityModManager">
+      <HintPath>$(UnityModManagerDir)\UnityModManager.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule">
+      <HintPath>$(GameManagedDir)\UnityEngine.JSONSerializeModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityFileDialog">
+      <HintPath>$(GameManagedDir)\UnityFileDialog.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Info.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <Target Name="ValidateGameReferences" BeforeTargets="ResolveReferences">
+    <Error
+      Condition="!Exists('$(GameManagedDir)\Assembly-CSharp.dll')"
+      Text="Assembly-CSharp.dll을 찾을 수 없습니다. /p:GameManagedDir=게임의 Managed 폴더 경로를 지정하세요." />
+    <Error
+      Condition="!Exists('$(UnityModManagerDir)\0Harmony.dll')"
+      Text="0Harmony.dll을 찾을 수 없습니다. /p:UnityModManagerDir=UnityModManager DLL 폴더를 지정하세요." />
+    <Error
+      Condition="!Exists('$(UnityModManagerDir)\UnityModManager.dll')"
+      Text="UnityModManager.dll을 찾을 수 없습니다. /p:UnityModManagerDir=UnityModManager DLL 폴더를 지정하세요." />
+  </Target>
+
+  <Target Name="StageModPackage" AfterTargets="Build">
+    <MakeDir Directories="$(ModOutputDir)" />
+    <Copy
+      SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\Info.json"
+      DestinationFolder="$(ModOutputDir)"
+      SkipUnchangedFiles="true" />
+  </Target>
+</Project>

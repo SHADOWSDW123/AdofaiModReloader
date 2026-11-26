@@ -1,0 +1,9 @@
+{
+  "Id": "AdofaiModReloader",
+  "DisplayName": "ADOFAI Mod Reloader",
+  "Author": "AdofaiModReloader",
+  "Version": "0.1.0",
+  "AssemblyName": "AdofaiModReloader.dll",
+  "EntryMethod": "AdofaiModReloader.Main.Load",
+  "ManagerVersion": "0.27.0"
+}
