@@ -1,6 +1,5 @@
 # AdofaiModReloader
 ADOFAI 모드를 인게임에서 로드합니다.
-# ADOFAIMODRELOADER V1.0.0
 개발 디버깅용 / 인게임 바로 모드적용을 위한 모드입니다.
 
 ## 기능 
